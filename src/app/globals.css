@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --lyck-black: #000000;
+  --lyck-burgundy: #460c27;
+  --lyck-burgundy-dark: #2f071a;
+  --lyck-burgundy-hover: #5c1435;
+  --lyck-champagne: #f7e6d6;
+  --lyck-champagne-light: #fbf1e7;
+  --lyck-champagne-muted: #ead4bf;
+  --lyck-soft-white: #f3f3f4;
+  --lyck-ink-muted: #3d2d34;
+  --lyck-border: rgba(70, 12, 39, 0.16);
+  --lyck-border-strong: rgba(70, 12, 39, 0.32);
+  --lyck-border-light: rgba(243, 243, 244, 0.2);
+
+  --background: var(--lyck-champagne);
+  --foreground: var(--lyck-black);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-jet-black: var(--lyck-black);
+  --color-deep-burgundy: var(--lyck-burgundy);
+  --color-deep-burgundy-dark: var(--lyck-burgundy-dark);
+  --color-deep-burgundy-hover: var(--lyck-burgundy-hover);
+  --color-warm-champagne: var(--lyck-champagne);
+  --color-warm-champagne-light: var(--lyck-champagne-light);
+  --color-warm-champagne-muted: var(--lyck-champagne-muted);
+  --color-soft-white: var(--lyck-soft-white);
+  --color-ink-muted: var(--lyck-ink-muted);
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lyck-burgundy);
+  outline-offset: 3px;
+}
+
+.bg-deep-burgundy :focus-visible,
+.bg-jet-black :focus-visible {
+  outline-color: var(--lyck-champagne);
+}
+
+::selection {
+  background-color: var(--lyck-burgundy);
+  color: var(--lyck-soft-white);
 }

@@ -1,0 +1,145 @@
+import Link from "next/link";
+import { Suspense } from "react";
+import { BrandLogo } from "@/components/ui/BrandLogo";
+import { Container } from "@/components/ui/Container";
+import { CurrentYear } from "@/components/ui/CurrentYear";
+import { footerQuickLinks } from "@/config/navigation";
+import { getSiteSettings, getVisibleBrands } from "@/lib/content";
+
+export function Footer() {
+  const settings = getSiteSettings();
+  const divisions = getVisibleBrands();
+  const hasContactInfo = Boolean(
+    settings.contact.email || settings.contact.phone || settings.contact.address
+  );
+  const hasSocials = settings.socials.length > 0;
+
+  return (
+    <footer className="border-t border-[var(--lyck-border-light)] bg-jet-black text-soft-white">
+      <Container className="py-16 lg:py-20">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-5">
+            <Link
+              href="/"
+              className="inline-flex items-center"
+              aria-label={`${settings.companyName} Home`}
+            >
+              <BrandLogo variant="light" />
+            </Link>
+            <p className="mt-5 font-heading text-lg font-medium text-warm-champagne">
+              {settings.tagline}
+            </p>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-soft-white/75">
+              {settings.description}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
+            <div>
+              <h2 className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-warm-champagne">
+                Navigation
+              </h2>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                {footerQuickLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-soft-white/80 transition-colors hover:text-warm-champagne"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-warm-champagne">
+                Divisions
+              </h2>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                {divisions.map((division) => (
+                  <li key={division.id}>
+                    <Link
+                      href={`/brands/${division.slug}`}
+                      className="text-soft-white/80 transition-colors hover:text-warm-champagne"
+                    >
+                      {division.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {(hasContactInfo || hasSocials) && (
+              <div>
+                <h2 className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-warm-champagne">
+                  Connect
+                </h2>
+                <ul className="mt-4 space-y-2.5 text-sm text-soft-white/80">
+                  {settings.contact.email && (
+                    <li>
+                      <a
+                        href={`mailto:${settings.contact.email}`}
+                        className="transition-colors hover:text-warm-champagne"
+                      >
+                        {settings.contact.email}
+                      </a>
+                    </li>
+                  )}
+                  {settings.contact.phone && (
+                    <li>
+                      <a
+                        href={`tel:${settings.contact.phone}`}
+                        className="transition-colors hover:text-warm-champagne"
+                      >
+                        {settings.contact.phone}
+                      </a>
+                    </li>
+                  )}
+                  {settings.contact.address && (
+                    <li>{settings.contact.address}</li>
+                  )}
+                  {settings.socials.map((social) => (
+                    <li key={social.platform}>
+                      <a
+                        href={social.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="transition-colors hover:text-warm-champagne"
+                      >
+                        {social.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-soft-white/15 pt-8 text-xs text-soft-white/65 sm:flex-row sm:items-center">
+          <p>
+            &copy;{" "}
+            <Suspense fallback={<span>2026</span>}>
+              <CurrentYear />
+            </Suspense>{" "}
+            {settings.legalName}. All rights reserved.
+          </p>
+
+          <div className="flex items-center gap-6">
+            {settings.privacyPolicyUrl && (
+              <Link
+                href={settings.privacyPolicyUrl}
+                className="transition-colors hover:text-warm-champagne"
+              >
+                Privacy Policy
+              </Link>
+            )}
+            <span className="text-soft-white/50">Phase 1 Preview</span>
+          </div>
+        </div>
+      </Container>
+    </footer>
+  );
+}
