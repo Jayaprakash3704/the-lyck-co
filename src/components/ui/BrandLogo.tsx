@@ -1,20 +1,23 @@
 import Image from "next/image";
-import { getSiteSettings } from "@/lib/content";
+import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
+import type { MediaAsset } from "@/types/site";
 
 interface BrandLogoProps {
   variant?: "dark" | "light";
+  logo?: MediaAsset;
   className?: string;
   priority?: boolean;
 }
 
 export function BrandLogo({
   variant = "dark",
+  logo,
   className,
   priority = false,
 }: BrandLogoProps) {
-  const { logos } = getSiteSettings();
-  const asset = variant === "light" ? logos.light : logos.dark;
+  const asset =
+    logo ?? (variant === "light" ? siteConfig.logos.light : siteConfig.logos.dark);
 
   return (
     <Image

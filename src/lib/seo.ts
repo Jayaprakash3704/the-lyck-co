@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { getSiteSettings } from "@/lib/content";
+import { getPageMetadata, getSiteSettings } from "@/lib/content";
 import type { EventItem } from "@/types/event";
 
-export function getBaseUrl(): string | undefined {
-  const settings = getSiteSettings();
+export async function getBaseUrl(): Promise<string | undefined> {
+  const settings = await getSiteSettings();
   if (!settings.productionDomain) {
     return undefined;
   }
@@ -16,50 +16,73 @@ interface BuildMetadataOptions {
   path?: string;
   noIndex?: boolean;
   ogImage?: string;
+  seoLookup?: {
+    entityType: "page" | "brand" | "event" | "service";
+    entitySlug: string;
+  };
 }
 
-export function buildMetadata({
+export async function buildMetadata({
   title,
   description,
   path = "/",
   noIndex = false,
   ogImage,
-}: BuildMetadataOptions): Metadata {
-  const settings = getSiteSettings();
-  const baseUrl = getBaseUrl();
-  const shouldNoIndex = noIndex || !settings.allowIndexing;
-  const canonicalUrl = baseUrl
-    ? `${baseUrl}${path === "/" ? "" : path}`
-    : undefined;
+  seoLookup,
+}: BuildMetadataOptions): Promise<Metadata> {
+  const [settings, baseUrl, override] = await Promise.all([
+    getSiteSettings(),
+    getBaseUrl(),
+    seoLookup
+      ? getPageMetadata(seoLookup.entityType, seoLookup.entitySlug)
+      : Promise.resolve(null),
+  ]);
+
+  const rawTitle = override?.meta_title || title;
+  const suffix = ` | ${settings.companyName}`;
+  const resolvedTitle = rawTitle.endsWith(suffix)
+    ? rawTitle.slice(0, -suffix.length)
+    : rawTitle;
+  const resolvedDesc = override?.meta_description || description;
+  const resolvedOgTitle = override?.og_title || resolvedTitle;
+  const resolvedOgImage = override?.og_image || ogImage;
+  const shouldNoIndex =
+    noIndex || Boolean(override?.no_index) || !settings.allowIndexing;
+
+  const canonicalUrl =
+    override?.canonical_override ||
+    (baseUrl ? `${baseUrl}${path === "/" ? "" : path}` : undefined);
 
   return {
-    title,
-    description,
+    title: resolvedTitle,
+    description: resolvedDesc,
     metadataBase: baseUrl ? new URL(baseUrl) : undefined,
     alternates: canonicalUrl ? { canonical: canonicalUrl } : undefined,
     robots: shouldNoIndex
       ? { index: false, follow: true }
       : { index: true, follow: true },
     openGraph: {
-      title,
-      description,
+      title: resolvedOgTitle,
+      description: resolvedDesc,
       siteName: settings.companyName,
       type: "website",
       url: canonicalUrl,
-      images: ogImage ? [{ url: ogImage }] : undefined,
+      images: resolvedOgImage ? [{ url: resolvedOgImage }] : undefined,
     },
     twitter: {
       card: "summary_large_image",
-      title,
-      description,
-      images: ogImage ? [ogImage] : undefined,
+      title: resolvedOgTitle,
+      description: resolvedDesc,
+      images: resolvedOgImage ? [resolvedOgImage] : undefined,
     },
   };
 }
 
-export function getOrganizationJsonLd() {
-  const settings = getSiteSettings();
-  const baseUrl = getBaseUrl();
+export async function getOrganizationJsonLd() {
+  const [settings, baseUrl] = await Promise.all([
+    getSiteSettings(),
+    getBaseUrl(),
+  ]);
 
   return {
     "@context": "https://schema.org",
@@ -74,9 +97,11 @@ export function getOrganizationJsonLd() {
   };
 }
 
-export function getEventJsonLd(event: EventItem) {
-  const settings = getSiteSettings();
-  const baseUrl = getBaseUrl();
+export async function getEventJsonLd(event: EventItem) {
+  const [settings, baseUrl] = await Promise.all([
+    getSiteSettings(),
+    getBaseUrl(),
+  ]);
 
   return {
     "@context": "https://schema.org",

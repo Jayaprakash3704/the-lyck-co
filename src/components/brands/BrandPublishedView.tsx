@@ -17,12 +17,14 @@ interface BrandPublishedViewProps {
   brand: Brand;
 }
 
-export function BrandPublishedView({ brand }: BrandPublishedViewProps) {
-  const services = getServicesByBrand(brand.slug).filter(
-    (s) => s.approvalStatus !== "future"
-  );
-  const announcements = getAnnouncementsByBrand(brand.slug);
-  const { provisionalNotice } = getPagesContent().home.services;
+export async function BrandPublishedView({ brand }: BrandPublishedViewProps) {
+  const [brandServices, announcements, pages] = await Promise.all([
+    getServicesByBrand(brand.slug),
+    getAnnouncementsByBrand(brand.slug),
+    getPagesContent(),
+  ]);
+  const services = brandServices.filter((s) => s.approvalStatus !== "future");
+  const { provisionalNotice } = pages.home.services;
 
   return (
     <>

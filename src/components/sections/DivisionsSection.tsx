@@ -6,9 +6,12 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getPagesContent, getVisibleBrands } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-export function DivisionsSection() {
-  const { divisions } = getPagesContent().home;
-  const brands = getVisibleBrands();
+export async function DivisionsSection() {
+  const [pages, brands] = await Promise.all([
+    getPagesContent(),
+    getVisibleBrands(),
+  ]);
+  const { divisions } = pages.home;
 
   return (
     <section

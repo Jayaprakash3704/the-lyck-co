@@ -9,13 +9,22 @@ export const siteConfig: SiteSettings = {
   productionDomain: process.env.NEXT_PUBLIC_SITE_URL || undefined,
   allowIndexing: process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true",
   privacyPolicyUrl: undefined,
-  contactFormEnabled: false,
+  privacyNotice:
+    "We collect your contact details solely to respond to your enquiry or review your application. We do not sell or share your personal information with third parties for marketing.",
+  contactFormEnabled: true,
   contact: {
-    email: undefined,
-    phone: undefined,
-    address: undefined,
+    email: "thelyckco@gmail.com",
+    phone: "+91 7010377731",
+    secondaryPhone: "+91 7010667500",
+    address: "MCU Creations, Masakalipalayam, Uppilipalayam, Coimbatore - 641 004.",
   },
-  socials: [],
+  socials: [
+    {
+      platform: "instagram",
+      label: "@lyck.events",
+      url: "https://www.instagram.com/lyck.events/",
+    },
+  ],
   features: {
     showPortfolio: false,
     showAnnouncements: true,

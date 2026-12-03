@@ -10,14 +10,15 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/utils";
 import type { Brand } from "@/types/brand";
-import type { NavigationItem } from "@/types/site";
+import type { MediaAsset, NavigationItem } from "@/types/site";
 
 interface HeaderProps {
   navigation: NavigationItem[];
   divisions: Brand[];
+  logo?: MediaAsset;
 }
 
-export function Header({ navigation, divisions }: HeaderProps) {
+export function Header({ navigation, divisions, logo }: HeaderProps) {
   const pathname = usePathname();
   const prefersReducedMotion = useReducedMotion();
   const [menuState, setMenuState] = useState<{
@@ -100,7 +101,7 @@ export function Header({ navigation, divisions }: HeaderProps) {
             className="inline-flex items-center py-1 transition-opacity hover:opacity-85"
             aria-label="The LYCK Co. Home"
           >
-            <BrandLogo variant="dark" priority />
+            <BrandLogo variant="dark" logo={logo} priority />
           </Link>
 
           <nav

@@ -10,9 +10,12 @@ interface EventsSectionProps {
   brandSlug?: string;
 }
 
-export function EventsSection({ brandSlug }: EventsSectionProps) {
-  const { events: eventsCopy } = getPagesContent().home;
-  const allUpcoming = getUpcomingEvents();
+export async function EventsSection({ brandSlug }: EventsSectionProps) {
+  const [pages, allUpcoming] = await Promise.all([
+    getPagesContent(),
+    getUpcomingEvents(),
+  ]);
+  const { events: eventsCopy } = pages.home;
   const events = brandSlug
     ? allUpcoming.filter((item) => item.brandSlug === brandSlug)
     : allUpcoming;

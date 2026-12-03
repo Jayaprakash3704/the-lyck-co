@@ -5,9 +5,12 @@ import { FadeIn } from "@/components/ui/MotionPrimitives";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getActiveServices, getPagesContent } from "@/lib/content";
 
-export function ServicesSection() {
-  const { services } = getPagesContent().home;
-  const activeServices = getActiveServices();
+export async function ServicesSection() {
+  const [pages, activeServices] = await Promise.all([
+    getPagesContent(),
+    getActiveServices(),
+  ]);
+  const { services } = pages.home;
 
   return (
     <section className="border-b border-[var(--lyck-border)] bg-soft-white py-20 sm:py-28">

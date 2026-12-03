@@ -8,13 +8,13 @@ interface PortfolioSectionProps {
   brandSlug?: string;
 }
 
-export function PortfolioSection({ brandSlug }: PortfolioSectionProps) {
-  const items = getPortfolioItems(brandSlug);
+export async function PortfolioSection({ brandSlug }: PortfolioSectionProps) {
+  const items = await getPortfolioItems(brandSlug);
   if (items.length === 0) {
     return null;
   }
 
-  const { portfolio } = getPagesContent().home;
+  const { portfolio } = (await getPagesContent()).home;
 
   return (
     <section className="border-b border-[var(--lyck-border)] bg-soft-white py-20 sm:py-28">

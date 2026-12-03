@@ -6,11 +6,14 @@ import { CurrentYear } from "@/components/ui/CurrentYear";
 import { footerQuickLinks } from "@/config/navigation";
 import { getSiteSettings, getVisibleBrands } from "@/lib/content";
 
-export function Footer() {
-  const settings = getSiteSettings();
-  const divisions = getVisibleBrands();
+export async function Footer() {
+  const settings = await getSiteSettings();
+  const divisions = await getVisibleBrands();
   const hasContactInfo = Boolean(
-    settings.contact.email || settings.contact.phone || settings.contact.address
+    settings.contact.email ||
+      settings.contact.phone ||
+      settings.contact.secondaryPhone ||
+      settings.contact.address
   );
   const hasSocials = settings.socials.length > 0;
 
@@ -24,7 +27,7 @@ export function Footer() {
               className="inline-flex items-center"
               aria-label={`${settings.companyName} Home`}
             >
-              <BrandLogo variant="light" />
+              <BrandLogo variant="light" logo={settings.logos.light} />
             </Link>
             <p className="mt-5 font-heading text-lg font-medium text-warm-champagne">
               {settings.tagline}
@@ -90,10 +93,20 @@ export function Footer() {
                   {settings.contact.phone && (
                     <li>
                       <a
-                        href={`tel:${settings.contact.phone}`}
+                        href={`tel:${settings.contact.phone.replace(/\s+/g, "")}`}
                         className="transition-colors hover:text-warm-champagne"
                       >
                         {settings.contact.phone}
+                      </a>
+                    </li>
+                  )}
+                  {settings.contact.secondaryPhone && (
+                    <li>
+                      <a
+                        href={`tel:${settings.contact.secondaryPhone.replace(/\s+/g, "")}`}
+                        className="transition-colors hover:text-warm-champagne"
+                      >
+                        {settings.contact.secondaryPhone}
                       </a>
                     </li>
                   )}
@@ -136,7 +149,6 @@ export function Footer() {
                 Privacy Policy
               </Link>
             )}
-            <span className="text-soft-white/50">Phase 1 Preview</span>
           </div>
         </div>
       </Container>

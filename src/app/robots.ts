@@ -2,9 +2,11 @@ import type { MetadataRoute } from "next";
 import { getSiteSettings } from "@/lib/content";
 import { getBaseUrl } from "@/lib/seo";
 
-export default function robots(): MetadataRoute.Robots {
-  const settings = getSiteSettings();
-  const baseUrl = getBaseUrl();
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const [settings, baseUrl] = await Promise.all([
+    getSiteSettings(),
+    getBaseUrl(),
+  ]);
 
   if (!settings.allowIndexing) {
     return {
@@ -19,6 +21,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: ["/admin", "/api"],
     },
     ...(baseUrl ? { sitemap: `${baseUrl}/sitemap.xml` } : {}),
   };

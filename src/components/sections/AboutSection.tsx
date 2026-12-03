@@ -5,8 +5,8 @@ import { FadeIn } from "@/components/ui/MotionPrimitives";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getPagesContent } from "@/lib/content";
 
-export function AboutSection() {
-  const { about } = getPagesContent().home;
+export async function AboutSection() {
+  const { about } = (await getPagesContent()).home;
 
   return (
     <section className="border-b border-[var(--lyck-border)] bg-soft-white py-20 sm:py-28">

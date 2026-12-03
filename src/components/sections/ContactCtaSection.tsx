@@ -4,8 +4,8 @@ import { Container } from "@/components/ui/Container";
 import { FadeIn } from "@/components/ui/MotionPrimitives";
 import { getPagesContent } from "@/lib/content";
 
-export function ContactCtaSection() {
-  const { contactCta } = getPagesContent().home;
+export async function ContactCtaSection() {
+  const { contactCta } = (await getPagesContent()).home;
 
   return (
     <section className="bg-deep-burgundy py-20 text-soft-white sm:py-28">

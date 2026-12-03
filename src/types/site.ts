@@ -17,6 +17,7 @@ export interface PageMetadata {
 export interface ContactInfo {
   email?: string;
   phone?: string;
+  secondaryPhone?: string;
   address?: string;
 }
 
@@ -40,6 +41,7 @@ export interface SiteSettings {
   productionDomain?: string;
   allowIndexing: boolean;
   privacyPolicyUrl?: string;
+  privacyNotice?: string;
   contactFormEnabled: boolean;
   contact: ContactInfo;
   socials: SocialLink[];

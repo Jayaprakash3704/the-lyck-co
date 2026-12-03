@@ -3,8 +3,8 @@ import { FadeIn } from "@/components/ui/MotionPrimitives";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getPagesContent } from "@/lib/content";
 
-export function WhyLyckSection() {
-  const { whyLyck } = getPagesContent().home;
+export async function WhyLyckSection() {
+  const { whyLyck } = (await getPagesContent()).home;
 
   return (
     <section className="border-b border-[var(--lyck-border)] bg-soft-white py-20 sm:py-28">

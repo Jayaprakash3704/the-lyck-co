@@ -4,8 +4,8 @@ import { Container } from "@/components/ui/Container";
 import { HeroEntrance } from "@/components/ui/MotionPrimitives";
 import { getPagesContent } from "@/lib/content";
 
-export function HeroSection() {
-  const { hero } = getPagesContent().home;
+export async function HeroSection() {
+  const { hero } = (await getPagesContent()).home;
 
   return (
     <section className="relative overflow-hidden border-b border-[var(--lyck-border)] bg-warm-champagne">
