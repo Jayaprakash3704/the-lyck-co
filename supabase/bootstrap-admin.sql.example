@@ -1,0 +1,21 @@
+-- ============================================================================
+-- THE LYCK CO. — BOOTSTRAP FIRST SUPER ADMIN
+-- ============================================================================
+-- 1. First create the user in Supabase Dashboard:
+--    Authentication -> Users -> Add User -> Create New User
+--    (Enable "Auto Confirm User", use a strong unique password)
+-- 2. Copy the User UID from the Users table.
+-- 3. Replace the placeholders below and run in Supabase SQL Editor.
+-- ============================================================================
+
+INSERT INTO public.admin_profiles (id, email, full_name, role, is_active)
+VALUES (
+  '00000000-0000-0000-0000-000000000000', -- Replace with User UID from Supabase Auth
+  'admin@example.com',                    -- Replace with the admin's email address
+  'Administrator Name',                   -- Replace with the admin's full name
+  'super_admin',
+  TRUE
+)
+ON CONFLICT (id) DO UPDATE SET
+  role = 'super_admin',
+  is_active = TRUE;
